@@ -346,13 +346,14 @@ function updatePlayingUI(){
  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState=(playing||mediaSwitching)?"playing":"paused"}catch(e){}}
  updateStatusText();$("qualityInfo").textContent=playing?t("connected"):(mediaSwitching?t("playing"):(currentId?t("paused"):t("streamHelp")));
 }
-let mediaSwitching=false,mediaSwitchTimer=null,retryTimer=null,retryCount=0;const stationStates=Object.create(null);
+let mediaSwitching=false,mediaSwitchTimer=null,retryTimer=null,retryCount=0,userRequestedPause=false;const stationStates=Object.create(null);
 function beginConnectionWait(){
  mediaSwitching=true;clearTimeout(mediaSwitchTimer);
  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState="playing"}catch(e){}}
  mediaSwitchTimer=setTimeout(()=>{mediaSwitching=false;mediaSwitchTimer=null;if(audio.paused){stationStates[currentId]="unavailable";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("unavailable");toast(t("unavailable"))}},45000);
 }
 function endConnectionWait(){mediaSwitching=false;clearTimeout(mediaSwitchTimer);mediaSwitchTimer=null}
+function pauseByUser(){userRequestedPause=true;endConnectionWait();clearTimeout(retryTimer);retryTimer=null;audio.pause();updatePlayingUI()}
 function updateMediaSession(){
  if(!("mediaSession" in navigator))return;
  const station=stations.find(x=>x.id===currentId);
@@ -372,7 +373,7 @@ function setupMediaSession(){
  if(!("mediaSession" in navigator))return;
  const actions={
   play:()=>playAudio(),
-  pause:()=>audio.pause(),
+  pause:()=>pauseByUser(), 
   previoustrack:()=>moveStation(-1),
   nexttrack:()=>moveStation(1)
  };
@@ -382,26 +383,27 @@ setupMediaSession();
 let dariushShouldPlay=false;function showDariushWarning(shouldPlay){dariushShouldPlay=shouldPlay;$("dariushWarningMessage").textContent=lang==="fa"?"هشدار: قبل از پخش در تنهایی از هر گونه سلاح گرم و سرد فاصله بگیرید.":"Warning: Before listening alone, keep away from all firearms and bladed weapons.";if(!$("dariushWarning").open)$("dariushWarning").showModal()}$("dariushWarningOk").addEventListener("click",()=>{$("dariushWarning").close();const go=dariushShouldPlay;dariushShouldPlay=false;if(go)playAudio()});
 function selectStation(id,autoplay=false){
  const s=stations.find(x=>x.id===id);if(!s)return;
- endConnectionWait();clearTimeout(retryTimer);retryTimer=null;retryCount=0;delete stationStates[id];if(autoplay)beginConnectionWait();
+ userRequestedPause=!autoplay;endConnectionWait();clearTimeout(retryTimer);retryTimer=null;retryCount=0;delete stationStates[id];if(autoplay)beginConnectionWait();
  currentId=id;$("playerName").textContent=s.name;$("playerGenre").textContent=s.genre||s.category;if(s.icon){$("playerLogo").textContent=s.icon}else{$("playerLogo").innerHTML="<svg class=\"cover-music-mark\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M27 43V13l27-6v29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"46\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><ellipse cx=\"43\" cy=\"38\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></svg>"}$("trackTitle").textContent=t("trackUnavailable");$("livePill").textContent="RADIO";
  updateMediaSession();audio.pause();audio.src=s.url;audio.load();renderStations();updateStatusText(autoplay?t("playing"):t("ready"));$("qualityInfo").textContent=autoplay?t("playing"):t("streamHelp");
  if(id==="xg-station-dariush"){showDariushWarning(autoplay);return}
   if(autoplay)playAudio();
 }
 async function playAudio(){
+ userRequestedPause=false;
  if(audio.paused&&!mediaSwitching)beginConnectionWait();
  if(!currentId){const first=stations[0];if(!first){toast(t("selectFirst"));return}selectStation(first.id,false)}
  if(!audio.src){const s=stations.find(x=>x.id===currentId);if(s)audio.src=s.url}
  try{updateStatusText(t("playing"));await audio.play();updatePlayingUI()}
  catch(err){if(!mediaSwitching)beginConnectionWait()}
 }
-$("btnPlay").addEventListener("click",()=>{if(audio.paused)playAudio();else audio.pause()});
+$("btnPlay").addEventListener("click",()=>{if(audio.paused)playAudio();else pauseByUser()});
 $("btnPrev").addEventListener("click",()=>moveStation(-1));$("btnNext").addEventListener("click",()=>moveStation(1));
 function moveStation(step){if(!stations.length)return;let i=stations.findIndex(s=>s.id===currentId);i=(i+step+stations.length)%stations.length;selectStation(stations[i].id,true)}
 audio.addEventListener("playing",()=>{endConnectionWait();clearTimeout(retryTimer);retryTimer=null;retryCount=0;if(currentId)stationStates[currentId]="online";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("connected")});
 audio.addEventListener("pause",updatePlayingUI);
 audio.addEventListener("waiting",()=>{updateStatusText(t("playing"));if(currentId&&mediaSwitching){stationStates[currentId]="retrying";renderStations()}});
-function retryStationConnection(){if(!currentId||!mediaSwitching)return;if(retryCount>=2){stationStates[currentId]="unavailable";renderStations();$("qualityInfo").textContent=t("unavailable");return}retryCount++;stationStates[currentId]="retrying";renderStations();$("qualityInfo").textContent=t("retrying");clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(!currentId||!mediaSwitching)return;try{audio.load();audio.play().catch(()=>{})}catch(e){}},2500*retryCount)}
+function retryStationConnection(){if(!currentId||!mediaSwitching||userRequestedPause)return;if(retryCount>=2){stationStates[currentId]="unavailable";renderStations();$("qualityInfo").textContent=t("unavailable");return}retryCount++;stationStates[currentId]="retrying";renderStations();$("qualityInfo").textContent=t("retrying");clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(!currentId||!mediaSwitching||userRequestedPause)return;try{audio.load();audio.play().catch(()=>{})}catch(e){}},2500*retryCount)}
 audio.addEventListener("error",()=>{if(!currentId)return;if(!mediaSwitching)beginConnectionWait();retryStationConnection()});
 audio.addEventListener("stalled",()=>{if(currentId){if(!mediaSwitching)beginConnectionWait();retryStationConnection()}});
 $("volumeSlider").value=Math.round(audio.volume*100);$("volumeNumber").textContent=$("volumeSlider").value+"%";

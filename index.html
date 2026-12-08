@@ -61,7 +61,7 @@ button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,inpu
 
 /* PREMIUM THEME SET — additional palettes and refined existing themes */
 :root[data-preview-theme="cyberpunk-night"]{color-scheme:dark;--bg:#090817;--panel:#15122a;--card:#211b3c;--hover:#302451;--text:#f7efff;--muted:#c0addd;--dim:#83739f;--border:#49366c;--teal:#ff3edb;--teal2:#9c4dff;--cyan:#32d9ff;--shadow:0 20px 65px #b52cff38}
-:root[data-preview-theme="royal-gold"]{color-scheme:dark;--bg:#100e0a;--panel:#201b12;--card:#302719;--hover:#40331e;--text:#fff4d8;--muted:#d2bd8c;--dim:#95815a;--border:#68532c;--teal:#e8bd55;--teal2:#a77b2e;--cyan:#fff0a6;--shadow:0 20px 60px #d6a53a30}
+:root[data-preview-theme="royal-gold"]{color-scheme:dark;--bg:#070603;--panel:#100d07;--card:#1b160a;--hover:#2a210c;--text:#fff8df;--muted:#d9c58d;--dim:#9b8757;--border:#594516;--teal:#ffd83d;--teal2:#d99b00;--cyan:#fff4a8;--shadow:0 22px 70px #ffca2838}
 :root[data-preview-theme="arctic-ice"]{color-scheme:light;--bg:#eaf7fc;--panel:#faffff;--card:#e0f2fa;--hover:#cceaf6;--text:#163448;--muted:#52798d;--dim:#83a8b8;--border:#b8dce9;--teal:#19a9d1;--teal2:#08789f;--cyan:#8deaff;--shadow:0 18px 55px #4ba9c52b}
 :root[data-preview-theme="toxic-neon"]{color-scheme:dark;--bg:#080d05;--panel:#141d0b;--card:#202d12;--hover:#2d4018;--text:#f2ffdc;--muted:#bbd18e;--dim:#81945c;--border:#4d6826;--teal:#b4ff00;--teal2:#73b900;--cyan:#e0ff65;--shadow:0 20px 60px #9cff0033}
 :root[data-preview-theme="deep-ocean"]{color-scheme:dark;--bg:#031414;--panel:#082626;--card:#0d3535;--hover:#124747;--text:#e3fffa;--muted:#9bcfc6;--dim:#5e9990;--border:#1d6259;--teal:#20e6c5;--teal2:#079b91;--cyan:#72ffe9;--shadow:0 20px 60px #00cdb833}
@@ -72,6 +72,12 @@ button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,inpu
 :root[data-preview-theme] .brand-mark,:root[data-preview-theme] .play{background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 0 28px color-mix(in srgb,var(--teal) 24%,transparent)}
 :root[data-preview-theme] .experimental-theme-btn{background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--card) 78%,var(--teal) 5%));border-color:color-mix(in srgb,var(--teal) 20%,var(--border))}
 :root[data-preview-theme="cyberpunk-night"] body,:root[data-preview-theme="royal-gold"] body,:root[data-preview-theme="arctic-ice"] body,:root[data-preview-theme="toxic-neon"] body,:root[data-preview-theme="deep-ocean"] body,:root[data-preview-theme="purple-sunset"] body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--teal) 24%,transparent),transparent 43%),radial-gradient(ellipse at 95% 90%,color-mix(in srgb,var(--cyan) 18%,transparent),transparent 40%),var(--bg)}
+:root[data-preview-theme="royal-gold"] .player,:root[data-preview-theme="royal-gold"] .side-panel,:root[data-preview-theme="royal-gold"] .library{background:linear-gradient(150deg,#171105 0%,#0b0904 72%);border-color:#6b5014;box-shadow:0 18px 58px #000000a6,inset 0 1px 0 #fff0a633,0 0 24px #e6ad1930}
+:root[data-preview-theme="royal-gold"] .brand-mark,:root[data-preview-theme="royal-gold"] .play{background:linear-gradient(135deg,#fff5a8 0%,#ffe45a 20%,#ffc400 48%,#d58a00 78%,#fff0a0 100%);color:#241600;border:1px solid #fff0a0;box-shadow:0 0 12px #ffd83d99,0 0 32px #e5a90066,inset 0 1px 2px #ffffffd9}
+:root[data-preview-theme="royal-gold"] .station-icon,:root[data-preview-theme="royal-gold"] .cover{background:linear-gradient(145deg,#2b210b 0%,#171104 58%,#090702 100%);border-color:#d6a91e;box-shadow:inset 0 0 20px #ffcf382b,0 0 16px #e9b51b40}
+:root[data-preview-theme="royal-gold"] .tehran-clock{color:#ffe66a;text-shadow:0 0 7px #ffd83d,0 0 18px #ffbd18,0 0 30px #d99b00;border-color:#ffd83d}
+:root[data-preview-theme="royal-gold"] .experimental-theme-btn[aria-pressed="true"]{outline-color:#ffe66a;box-shadow:0 0 16px #ffd83d66,inset 0 0 12px #ffd83d20}
+
 
 /* PLAYER COVER THEME ADAPTATION */
 .cover{background:linear-gradient(145deg,color-mix(in srgb,var(--teal) 28%,var(--panel)),color-mix(in srgb,var(--cyan) 24%,var(--bg)));border:1px solid color-mix(in srgb,var(--teal) 58%,var(--border));color:var(--teal);box-shadow:inset 0 0 30px color-mix(in srgb,var(--teal) 18%,transparent),0 0 22px color-mix(in srgb,var(--teal) 12%,transparent)}

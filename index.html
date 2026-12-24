@@ -246,31 +246,31 @@ html.power-save .station-card:hover,html.power-save .control:hover,html.power-sa
 "use strict";
 const STORAGE_KEY="neonRadioSettings_v2";
 const defaultStations=[
-{id:"xg-aslerap",name:"اصل رپ",genre:"رپ فارسی",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/aslerap"},
-{id:"xg-rap",name:"رپ",genre:"رپ",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/rap"},
-{id:"xg-hiphop",name:"هیپ‌هاپ",genre:"Hip-Hop",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/hiphop"},
-{id:"xg-station-rap-remix",name:"رپ ریمیکس",genre:"رپ ریمیکس",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/station-rap-remix"},
-{id:"xg-tataloo",name:"تتلو",genre:"تتلو",category:"tataloo",icon:"♛",url:"https://radio.xgaming.ir/listen/tataloo"},
-{id:"xg-station-tmbax",name:"تی‌ام بکس",genre:"TMBax",category:"tataloo",icon:"♫",url:"https://radio.xgaming.ir/listen/station-tmbax"},
-{id:"xg-pop",name:"پاپ",genre:"پاپ",category:"pop",icon:"♫",url:"https://radio.xgaming.ir/listen/pop"},
-{id:"xg-radiojavan",name:"جوان",genre:"Radio Javan",category:"pop",icon:"♫",url:"https://radio.xgaming.ir/listen/radiojavan"},
-{id:"xg-bandari",name:"بندری",genre:"موسیقی بندری",category:"bandari",icon:"♫",url:"https://radio.xgaming.ir/listen/bandari"},
-{id:"xg-station-lori",name:"لری",genre:"موسیقی لری",category:"bandari",icon:"♫",url:"https://radio.xgaming.ir/listen/station-lori"},
-{id:"xg-funk",name:"فانک",genre:"Funk",category:"funk",icon:"♫",url:"https://radio.xgaming.ir/listen/funk"},
-{id:"xg-rock",name:"راک",genre:"Rock",category:"rock",icon:"♫",url:"https://radio.xgaming.ir/listen/rock"},
-{id:"xg-old",name:"آهنگ‌های قدیمی",genre:"Oldies",category:"old",icon:"♫",url:"https://radio.xgaming.ir/listen/old"},
-{id:"xg-station-dariush",name:"داریوش",genre:"داریوش",category:"old",icon:"☠︎",url:"https://radio.xgaming.ir/listen/station-dariush"},
-{id:"xg-pouriaputak",name:"پوریا پوتک",genre:"پوریا پوتک",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/pouriaputak"},
-{id:"xg-station-godpoori",name:"گادپوری",genre:"گادپوری",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-godpoori"},
-{id:"xg-station-fadaei",name:"فدایی",genre:"فدایی",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-fadaei"},
-{id:"xg-station-rezapishro",name:"رضا پیشرو",genre:"رضا پیشرو",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-rezapishro"},
-{id:"xg-station-sepehrkhalse",name:"سپهر خلسه",genre:"سپهر خلسه",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-sepehrkhalse"},
-{id:"xg-station-hayedeh",name:"هایده",genre:"هایده",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-hayedeh"},
-{id:"xg-station-shooti",name:"شوتی",genre:"شوتی",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-shooti"},
-{id:"xg-station-bigshaggy",name:"بیگ شگی",genre:"Big Shaggy",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-bigshaggy"},
-{id:"xg-station-yas",name:"یاس",genre:"یاس",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-yas"},
-{id:"xg-dep",name:"دیپ",genre:"Deep / Electronic",category:"electronic",icon:"♫",url:"https://radio.xgaming.ir/listen/dep"},
-{id:"xg-station-hamidsefat",name:"حمید صفت",genre:"حمید صفت",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-hamidsefat"},
+{id:"xg-aslerap",name:"رادیو اصل رپ",genre:"رپ فارسی",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/aslerap"},
+{id:"xg-rap",name:"رادیو رپ",genre:"رپ",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/rap"},
+{id:"xg-hiphop",name:"رادیو هیپ‌هاپ",genre:"Hip-Hop",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/hiphop"},
+{id:"xg-station-rap-remix",name:"رادیو رپ ریمیکس",genre:"رپ ریمیکس",category:"rap",icon:"♫",url:"https://radio.xgaming.ir/listen/station-rap-remix"},
+{id:"xg-tataloo",name:"رادیو تتلو",genre:"تتلو",category:"tataloo",icon:"♛",url:"https://radio.xgaming.ir/listen/tataloo"},
+{id:"xg-station-tmbax",name:"رادیو تی‌ام بکس",genre:"TMBax",category:"tataloo",icon:"♫",url:"https://radio.xgaming.ir/listen/station-tmbax"},
+{id:"xg-pop",name:"رادیو پاپ",genre:"پاپ",category:"pop",icon:"♫",url:"https://radio.xgaming.ir/listen/pop"},
+{id:"xg-radiojavan",name:"رادیو جوان",genre:"Radio Javan",category:"pop",icon:"♫",url:"https://radio.xgaming.ir/listen/radiojavan"},
+{id:"xg-bandari",name:"رادیو بندری",genre:"موسیقی بندری",category:"bandari",icon:"♫",url:"https://radio.xgaming.ir/listen/bandari"},
+{id:"xg-station-lori",name:"رادیو لری",genre:"موسیقی لری",category:"bandari",icon:"♫",url:"https://radio.xgaming.ir/listen/station-lori"},
+{id:"xg-funk",name:"رادیو فانک",genre:"Funk",category:"funk",icon:"♫",url:"https://radio.xgaming.ir/listen/funk"},
+{id:"xg-rock",name:"رادیو راک",genre:"Rock",category:"rock",icon:"♫",url:"https://radio.xgaming.ir/listen/rock"},
+{id:"xg-old",name:"رادیو آهنگ‌های قدیمی",genre:"Oldies",category:"old",icon:"♫",url:"https://radio.xgaming.ir/listen/old"},
+{id:"xg-station-dariush",name:"رادیو داریوش",genre:"داریوش",category:"old",icon:"☠︎",url:"https://radio.xgaming.ir/listen/station-dariush"},
+{id:"xg-pouriaputak",name:"رادیو پوریا پوتک",genre:"پوریا پوتک",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/pouriaputak"},
+{id:"xg-station-godpoori",name:"رادیو گادپوری",genre:"گادپوری",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-godpoori"},
+{id:"xg-station-fadaei",name:"رادیو فدایی",genre:"فدایی",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-fadaei"},
+{id:"xg-station-rezapishro",name:"رادیو رضا پیشرو",genre:"رضا پیشرو",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-rezapishro"},
+{id:"xg-station-sepehrkhalse",name:"رادیو سپهر خلسه",genre:"سپهر خلسه",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-sepehrkhalse"},
+{id:"xg-station-hayedeh",name:"رادیو هایده",genre:"هایده",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-hayedeh"},
+{id:"xg-station-shooti",name:"رادیو شوتی",genre:"شوتی",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-shooti"},
+{id:"xg-station-bigshaggy",name:"رادیو بیگ شگی",genre:"Big Shaggy",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-bigshaggy"},
+{id:"xg-station-yas",name:"رادیو یاس",genre:"یاس",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-yas"},
+{id:"xg-dep",name:"رادیو دیپ",genre:"Deep / Electronic",category:"electronic",icon:"♫",url:"https://radio.xgaming.ir/listen/dep"},
+{id:"xg-station-hamidsefat",name:"رادیو حمید صفت",genre:"حمید صفت",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-hamidsefat"},
 {id:"xg-station-hipapologist",name:"هیپ هاپولوژیست",genre:"Hip Apologist",category:"artists",icon:"♫",url:"https://radio.xgaming.ir/listen/station-hipapologist"}
 ];
 
@@ -340,7 +340,7 @@ function renderFilters(){
   const b=document.createElement("button");b.type="button";b.className="chip"+(activeCategory===key?" active":"");b.textContent=t(key);b.addEventListener("click",()=>{activeCategory=key;renderFilters();renderStations()});box.appendChild(b);
  });
 }
-function displayStationName(station){return String(station.name||"").replace(/^(?:رادیو\s+|Radio\s+)/i,"").replace(/\s+Radio$/i,"").trim()||station.name;}\nfunction renderStations(){
+function renderStations(){
  const grid=$("stationGrid");grid.replaceChildren();
  const q=$("searchInput").value.trim().toLocaleLowerCase();
  const shown=stations.filter(s=>(activeCategory==="all"||s.category===activeCategory)&&(!favoritesOnly||favorites.has(s.id))&&(!q||(s.name+" "+s.genre+" "+s.url).toLocaleLowerCase().includes(q)));
@@ -349,8 +349,8 @@ function displayStationName(station){return String(station.name||"").replace(/^(
  shown.forEach((s,i)=>{
   const card=document.createElement("article");card.className="station-card"+(s.id===currentId?" active":"");card.style.animationDelay=Math.min(i*25,250)+"ms";
   const icon=document.createElement("div");icon.className="station-icon";icon.textContent=s.icon||"♫";icon.setAttribute("aria-hidden","true");
-  const details=document.createElement("div");details.className="station-details";details.tabIndex=0;details.setAttribute("role","button");details.setAttribute("aria-label",displayStationName(s));details.addEventListener("click",()=>selectStation(s.id,true));details.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectStation(s.id,true)}});
-  const name=document.createElement("div");name.className="station-card-name";name.textContent=displayStationName(s);
+  const details=document.createElement("div");details.className="station-details";details.tabIndex=0;details.setAttribute("role","button");details.setAttribute("aria-label",s.name);details.addEventListener("click",()=>selectStation(s.id,true));details.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectStation(s.id,true)}});
+  const name=document.createElement("div");name.className="station-card-name";name.textContent=s.name;
   const genre=document.createElement("div");genre.className="station-card-genre";genre.textContent=s.genre||s.category;
   details.append(name,genre);const state=stationStates[s.id];if(state){const stateLabel=document.createElement("div");stateLabel.className="station-card-state "+state;stateLabel.textContent=state==="retrying"?t("retrying"):state==="unavailable"?t("unavailable"):t("connected");details.appendChild(stateLabel)}
   const actions=document.createElement("div");actions.className="card-actions";
@@ -382,7 +382,7 @@ function updateMediaSession(){
  try{
   if("MediaMetadata" in window){
    navigator.mediaSession.metadata=new MediaMetadata({
-    title:displayStationName(station),
+    title:station.name,
     artist:"Neon Radio",
     album:station.genre||"Live Radio",
     artwork:[{src:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00e0b5"/><stop offset="1" stop-color="#51f5e2"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#071110"/><circle cx="256" cy="256" r="174" fill="none" stroke="url(#g)" stroke-width="24"/><path d="M218 142v190a58 58 0 1 1-28-50V190l150-34v142a58 58 0 1 1-28-50V112z" fill="url(#g)"/></svg>'),sizes:"512x512",type:"image/svg+xml"}]
@@ -405,7 +405,7 @@ let dariushShouldPlay=false;function showDariushWarning(shouldPlay){dariushShoul
 function selectStation(id,autoplay=false){
  const s=stations.find(x=>x.id===id);if(!s)return;
  userRequestedPause=!autoplay;endConnectionWait();clearTimeout(retryTimer);retryTimer=null;retryCount=0;delete stationStates[id];if(autoplay)beginConnectionWait();
- currentId=id;$("playerName").textContent=displayStationName(s);$("playerGenre").textContent=s.genre||s.category;if(s.icon){$("playerLogo").textContent=s.icon}else{$("playerLogo").innerHTML="<svg class=\"cover-music-mark\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M27 43V13l27-6v29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"46\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><ellipse cx=\"43\" cy=\"38\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></svg>"}$("trackTitle").textContent=t("trackUnavailable");$("livePill").textContent="RADIO";
+ currentId=id;$("playerName").textContent=s.name;$("playerGenre").textContent=s.genre||s.category;if(s.icon){$("playerLogo").textContent=s.icon}else{$("playerLogo").innerHTML="<svg class=\"cover-music-mark\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M27 43V13l27-6v29\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"16\" cy=\"46\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/><ellipse cx=\"43\" cy=\"38\" rx=\"10\" ry=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\"/></svg>"}$("trackTitle").textContent=t("trackUnavailable");$("livePill").textContent="RADIO";
  updateMediaSession();audio.pause();audio.src=s.url;audio.load();renderStations();updateStatusText(autoplay?t("playing"):t("ready"));$("qualityInfo").textContent=autoplay?t("playing"):t("streamHelp");
  if(id==="xg-station-dariush"){showDariushWarning(autoplay);return}
   if(autoplay)playAudio();

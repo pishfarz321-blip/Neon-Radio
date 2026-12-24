@@ -190,6 +190,12 @@ html.power-save .station-card:hover,html.power-save .control:hover,html.power-sa
  .neon-fog{filter:blur(22px)}
 }
 
+/* Touch effect: brief neon pixel glitch */
+.neon-touch-glitch{position:fixed;left:0;top:0;width:6px;height:6px;z-index:99999;pointer-events:none;border-radius:1px;background:var(--teal);box-shadow:0 0 7px var(--teal),0 0 13px color-mix(in srgb,var(--cyan) 65%,transparent);animation:neonTouchGlitch .42s steps(3,end) forwards;will-change:transform,opacity}
+.neon-touch-glitch:nth-child(even){background:var(--cyan);box-shadow:0 0 7px var(--cyan),0 0 13px color-mix(in srgb,var(--teal) 65%,transparent)}
+@keyframes neonTouchGlitch{0%{opacity:1;transform:translate3d(0,0,0) scale(1)}45%{opacity:.95;transform:translate3d(calc(var(--dx)*.55),calc(var(--dy)*.55),0) scale(1.15)}100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.25)}}
+@media(prefers-reduced-motion:reduce){.neon-touch-glitch{animation:none!important;opacity:0!important}}
+
 </style>
 </head>
 <body>
@@ -493,6 +499,24 @@ applyLanguage();updatePlayingUI();renderStations();
  root.addEventListener("neon-power-save-change",()=>{if(!root.classList.contains("power-save"))start()});
  window.addEventListener("resize",()=>movers.forEach(m=>{m.x=Math.min(m.x,Math.max(0,innerWidth-m.size));m.y=Math.min(m.y,Math.max(0,innerHeight-m.size))}),{passive:true});
  start();
+})();
+
+
+/* Neon pixel-glitch response to touch/click */
+(function(){
+ const root=document.documentElement;
+ document.addEventListener("pointerdown",function(event){
+  const effects=document.getElementById("effectsEnabled"),light=document.getElementById("lightweightEnabled"),power=document.getElementById("powerSaveEnabled");
+  if(!effects||!effects.checked||root.classList.contains("effects-off")||root.classList.contains("lightweight")||root.classList.contains("power-save")||(light&&light.checked)||(power&&power.checked)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<7;i++){
+   const pixel=document.createElement("span");pixel.className="neon-touch-glitch";
+   const angle=(Math.PI*2*i/7)+(Math.random()-.5)*.65,distance=12+Math.random()*25;
+   pixel.style.left=event.clientX+(Math.random()-.5)*9+"px";pixel.style.top=event.clientY+(Math.random()-.5)*9+"px";
+   pixel.style.setProperty("--dx",Math.cos(angle)*distance+"px");pixel.style.setProperty("--dy",Math.sin(angle)*distance+"px");
+   pixel.style.width=(4+Math.random()*4)+"px";pixel.style.height=(4+Math.random()*4)+"px";
+   document.body.appendChild(pixel);pixel.addEventListener("animationend",()=>pixel.remove(),{once:true});
+  }
+ });
 })();
 
 

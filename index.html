@@ -363,7 +363,7 @@ function renderStations(){
   card.append(icon,details,actions);grid.appendChild(card);
  });
 }
-function updateStatusText(message){if(message){$("statusText").textContent=message;return}if(audio.paused){$("statusText").textContent=currentId?t("paused"):t("ready")}else $("statusText").textContent=t("connected")}
+function updateStatusText(message){if(message){$("statusText").textContent=message;return}if(mediaSwitching){$("statusText").textContent=t("playing")}else if(audio.paused){$("statusText").textContent=currentId?t("paused"):t("ready")}else $("statusText").textContent=t("connected")}
 function updatePlayingUI(){
  const playing=!audio.paused;
  $("btnPlay").textContent=playing?"Ⅱ":"▶";$("btnPlay").ariaLabel=playing?(lang==="fa"?"توقف موقت":"Pause"):(lang==="fa"?"پخش":"Play");

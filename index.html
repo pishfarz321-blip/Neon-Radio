@@ -371,13 +371,14 @@ function updatePlayingUI(){
  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState=(playing||mediaSwitching)?"playing":"paused"}catch(e){}}
  updateStatusText();$("qualityInfo").textContent=playing?t("connected"):(mediaSwitching?t("playing"):(currentId?t("paused"):t("streamHelp")));
 }
-let mediaSwitching=false,mediaSwitchTimer=null,retryTimer=null,retryCount=0,userRequestedPause=false;const stationStates=Object.create(null);
+let mediaSwitching=false,mediaSwitchTimer=null,connectionWatchdogTimer=null,retryTimer=null,retryCount=0,userRequestedPause=false;const stationStates=Object.create(null);
 function beginConnectionWait(){
- mediaSwitching=true;clearTimeout(mediaSwitchTimer);
+ mediaSwitching=true;clearTimeout(mediaSwitchTimer);clearTimeout(connectionWatchdogTimer);
  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState="playing"}catch(e){}}
- mediaSwitchTimer=setTimeout(()=>{mediaSwitching=false;mediaSwitchTimer=null;if(audio.paused){stationStates[currentId]="unavailable";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("unavailable");toast(t("unavailable"))}},60000);
+ connectionWatchdogTimer=setTimeout(()=>{connectionWatchdogTimer=null;if(mediaSwitching&&!userRequestedPause&&audio.readyState<2)retryStationConnection()},8000);
+ mediaSwitchTimer=setTimeout(()=>{mediaSwitching=false;mediaSwitchTimer=null;clearTimeout(connectionWatchdogTimer);connectionWatchdogTimer=null;if(audio.paused){stationStates[currentId]="unavailable";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("unavailable");toast(t("unavailable"))}},60000);
 }
-function endConnectionWait(){mediaSwitching=false;clearTimeout(mediaSwitchTimer);mediaSwitchTimer=null}
+function endConnectionWait(){mediaSwitching=false;clearTimeout(mediaSwitchTimer);mediaSwitchTimer=null;clearTimeout(connectionWatchdogTimer);connectionWatchdogTimer=null}
 function pauseByUser(){userRequestedPause=true;endConnectionWait();clearTimeout(retryTimer);retryTimer=null;audio.pause();updatePlayingUI()}
 function updateMediaSession(){
  if(!("mediaSession" in navigator))return;

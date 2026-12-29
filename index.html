@@ -375,7 +375,7 @@ let mediaSwitching=false,mediaSwitchTimer=null,retryTimer=null,retryCount=0,user
 function beginConnectionWait(){
  mediaSwitching=true;clearTimeout(mediaSwitchTimer);
  if("mediaSession" in navigator){try{navigator.mediaSession.playbackState="playing"}catch(e){}}
- mediaSwitchTimer=setTimeout(()=>{mediaSwitching=false;mediaSwitchTimer=null;if(audio.paused){stationStates[currentId]="unavailable";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("unavailable");toast(t("unavailable"))}},45000);
+ mediaSwitchTimer=setTimeout(()=>{mediaSwitching=false;mediaSwitchTimer=null;if(audio.paused){stationStates[currentId]="unavailable";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("unavailable");toast(t("unavailable"))}},60000);
 }
 function endConnectionWait(){mediaSwitching=false;clearTimeout(mediaSwitchTimer);mediaSwitchTimer=null}
 function pauseByUser(){userRequestedPause=true;endConnectionWait();clearTimeout(retryTimer);retryTimer=null;audio.pause();updatePlayingUI()}

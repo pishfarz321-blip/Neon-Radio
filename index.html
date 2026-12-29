@@ -415,12 +415,12 @@ function selectStation(id,autoplay=false){
   if(autoplay)playAudio();
 }
 async function playAudio(){
+ if(!currentId){const first=stations[0];if(!first){toast(t("selectFirst"));return}selectStation(first.id,false)}
  userRequestedPause=false;
  if(audio.paused&&!mediaSwitching)beginConnectionWait();
- if(!currentId){const first=stations[0];if(!first){toast(t("selectFirst"));return}selectStation(first.id,false)}
  if(!audio.src){const s=stations.find(x=>x.id===currentId);if(s)audio.src=s.url}
  try{updateStatusText(t("playing"));await audio.play();updatePlayingUI()}
- catch(err){if(!mediaSwitching)beginConnectionWait()}
+ catch(err){if(!mediaSwitching)beginConnectionWait();if(err&&err.name!=="NotAllowedError"&&err.name!=="AbortError")retryStationConnection()}
 }
 $("btnPlay").addEventListener("click",()=>{if(audio.paused)playAudio();else pauseByUser()});
 $("btnPrev").addEventListener("click",()=>moveStation(-1));$("btnNext").addEventListener("click",()=>moveStation(1));
@@ -428,7 +428,7 @@ function moveStation(step){if(!stations.length)return;let i=stations.findIndex(s
 audio.addEventListener("playing",()=>{endConnectionWait();clearTimeout(retryTimer);retryTimer=null;retryCount=0;if(currentId)stationStates[currentId]="online";renderStations();updatePlayingUI();$("qualityInfo").textContent=t("connected")});
 audio.addEventListener("pause",updatePlayingUI);
 audio.addEventListener("waiting",()=>{updateStatusText(t("playing"));if(currentId&&mediaSwitching){stationStates[currentId]="retrying";renderStations()}});
-function retryStationConnection(){if(!currentId||!mediaSwitching||userRequestedPause)return;if(retryCount>=2){stationStates[currentId]="unavailable";renderStations();$("qualityInfo").textContent=t("unavailable");return}retryCount++;stationStates[currentId]="retrying";renderStations();$("qualityInfo").textContent=t("retrying");clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(!currentId||!mediaSwitching||userRequestedPause)return;try{audio.load();audio.play().catch(()=>{})}catch(e){}},2500*retryCount)}
+function retryStationConnection(){if(!currentId||!mediaSwitching||userRequestedPause||retryTimer)return;if(retryCount>=2){stationStates[currentId]="unavailable";renderStations();$("qualityInfo").textContent=t("unavailable");return}retryCount++;stationStates[currentId]="retrying";renderStations();$("qualityInfo").textContent=t("retrying");retryTimer=setTimeout(()=>{retryTimer=null;if(!currentId||!mediaSwitching||userRequestedPause)return;try{audio.load();audio.play().catch(err=>{if(err&&err.name!=="NotAllowedError"&&err.name!=="AbortError")retryStationConnection()})}catch(e){retryStationConnection()}},2500*retryCount)}
 audio.addEventListener("error",()=>{if(!currentId)return;if(!mediaSwitching)beginConnectionWait();retryStationConnection()});
 audio.addEventListener("stalled",()=>{if(currentId){if(!mediaSwitching)beginConnectionWait();retryStationConnection()}});
 $("volumeSlider").value=Math.round(audio.volume*100);$("volumeNumber").textContent=$("volumeSlider").value+"%";
